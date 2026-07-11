@@ -1,76 +1,163 @@
 # QT-2.1 — Quantum ML Disease Gene Classification
 
-Hybrid Quantum-Classical model to classify cancer type from gene expression data,
-compared against a classical baseline (Random Forest).
+A hybrid Quantum-Classical Machine Learning project for cancer type classification using gene expression (RNA-Seq) data. This project compares the performance of a Quantum Neural Network (PennyLane + PyTorch) with a Classical Random Forest classifier.
 
-## 1. VS Code Setup
+---
 
-### Step 1 — Install Python extension
-VS Code-ல `Ctrl+Shift+X` → "Python" (by Microsoft) extension install பண்ணுங்க.
+## Features
 
-### Step 2 — Open this folder in VS Code
+- Gene expression data preprocessing
+- PCA-based dimensionality reduction
+- Classical Random Forest baseline
+- Hybrid Quantum Neural Network
+- Performance comparison
+- Confusion Matrix
+- Feature Importance Visualization
+
+---
+
+## Technologies Used
+
+- Python 3.x
+- PennyLane
+- PyTorch
+- Scikit-learn
+- Pandas
+- NumPy
+- Matplotlib
+
+---
+
+## Project Structure
+
 ```
-File → Open Folder → quantum-gene-classifier
+quantum-gene-classifier/
+│
+├── data/
+│   ├── data.csv
+│   └── labels.csv
+│
+├── models/
+│
+├── outputs/
+│
+├── src/
+│   ├── data_preprocessing.py
+│   ├── classical_model.py
+│   ├── quantum_model.py
+│   ├── predict.py
+│   └── main.py
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-### Step 3 — Create virtual environment
-Terminal open பண்ணுங்க (`Ctrl+` ` `) இதுல run பண்ணுங்க:
+---
+
+## Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/sudhakar200724-hub/Quantum-Gene-Classifier.git
+```
+
+Go to the project directory
+
+```bash
+cd Quantum-Gene-Classifier
+```
+
+Create a virtual environment
+
+### Windows
 
 ```bash
 python -m venv venv
+venv\Scripts\activate
 ```
 
-Activate பண்ணுங்க:
-- **Windows:** `venv\Scripts\activate`
-- **Mac/Linux:** `source venv/bin/activate`
+### Linux / macOS
 
-VS Code கீழ வலது side "Select Interpreter" popup வரும் → அந்த `venv` interpreter-ஐ select பண்ணுங்க.
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-### Step 4 — Install packages
+Install the required packages
+
 ```bash
 pip install -r requirements.txt
 ```
-(இது 5-10 நிமிடம் ஆகலாம், PennyLane + PyTorch install ஆகும்)
 
-### Step 5 — Dataset போடுங்க
-Kaggle-ல **"Gene expression cancer RNA-Seq"** dataset download பண்ணி,
-`data.csv` மற்றும் `labels.csv` இரண்டையும் இந்த project-oda `data/` folder-க்குள் போடுங்க.
+---
 
-Dataset இல்லைனாலும் பரவாயில்லை — கீழ code-ல automatic-ஆ **synthetic dataset** generate
-பண்ணி test பண்ணலாம், முதல்ல pipeline வேலை செய்யுதான்னு check பண்ண.
+## Dataset
 
-### Step 6 — Run பண்ணுங்க
+Download the **Gene Expression Cancer RNA-Seq** dataset from Kaggle.
+
+Place the following files inside the `data/` directory:
+
+- data.csv
+- labels.csv
+
+---
+
+## Run the Project
+
 ```bash
 python src/main.py
 ```
 
-## 2. Project Structure
+---
 
-```
-quantum-gene-classifier/
-├── data/                   ← உங்க data.csv, labels.csv இங்க போடுங்க
-├── src/
-│   ├── data_preprocessing.py   ← load, PCA, normalize, split
-│   ├── classical_model.py      ← Random Forest baseline
-│   ├── quantum_model.py        ← PennyLane hybrid quantum classifier
-│   └── main.py                 ← எல்லாத்தையும் run பண்ணுது
-├── outputs/                ← accuracy plots, confusion matrix இங்க save ஆகும்
-├── requirements.txt
-└── README.md
-```
+## Workflow
 
-## 3. Flow (என்ன நடக்குது main.py ல)
+1. Load gene expression dataset
+2. Preprocess the data
+3. Apply PCA for dimensionality reduction
+4. Train Random Forest classifier
+5. Train Hybrid Quantum Neural Network
+6. Compare both models
+7. Generate performance visualizations
 
-1. Data load → PCA-ல 6,000+ genes → 6 features-ஆ reduce
-2. Classical Random Forest train → baseline accuracy
-3. Quantum hybrid model (PennyLane) train → quantum accuracy
-4. இரண்டையும் compare பண்ணி table + graph output
-5. Feature importance graph (explainability)
-6. எல்லாம் `outputs/` folder-ல save ஆகும் — report/PPT-க்கு நேரடியா எடுத்துக்கலாம்
+---
 
-## 4. Report-க்கு என்ன Use பண்றது
+## Outputs
 
-- `outputs/comparison.png` → Classical vs Quantum accuracy bar chart
-- `outputs/confusion_matrix.png` → Model performance visual
-- `outputs/feature_importance.png` → Explainability section-க்கு
-- Terminal-ல print ஆகும் metrics table → Results section-க்கு
+The following files are generated inside the `outputs/` folder:
+
+- comparison.png
+- confusion_matrix_classical.png
+- confusion_matrix_quantum.png
+- feature_importance.png
+
+---
+
+## Results
+
+The project compares:
+
+- Classical Random Forest Accuracy
+- Hybrid Quantum Model Accuracy
+
+Performance metrics and visualizations are generated automatically.
+
+---
+
+## Future Improvements
+
+- Multi-class Quantum Classification
+- Real Quantum Hardware Execution
+- Hyperparameter Optimization
+- Explainable AI Integration
+
+---
+
+## Author
+
+Sudhakar
+
+GitHub:
+https://github.com/sudhakar200724-hub
